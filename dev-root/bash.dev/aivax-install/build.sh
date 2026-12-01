@@ -344,20 +344,27 @@ function make_version_text_file()
     #TODO: engine 버전은 실제 sslproxy 데몬의 hash로.
     # PIPELINE_DIR="${git_root}/sslproxy"
 
-    AIVAX_TAG=$(git -C ${git_root}/aivax describe --tags --abbrev=0 2>/dev/null)
-    AIVAX_HASH=$(git -C ${git_root}/aivax rev-parse --short HEAD 2>/dev/null)
+    # AIVAX_TAG=$(git -C ${git_root}/aivax describe --tags --abbrev=0 2>/dev/null)
+    AIVAX_TAG=""
+
+    # AIVAX_HASH=$(git -C ${git_root}/aivax rev-parse --short HEAD 2>/dev/null)
+    AIVAX_HASH="820c924c"
+    
 
     # AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count HEAD 2>/dev/null)
-    AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count ${AIVAX_TAG}..HEAD)
+    # AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count ${AIVAX_TAG}..HEAD)
+    AIVAX_COMMIT_COUNT=""
 
     #sslproxy hash
     ENGINE_FILE="${git_root}/aivax_public/aivax-package/sslproxy/sslproxy"
 
     FILE_HASH=$(sha256sum "$ENGINE_FILE" | awk '{print $1}')
-    ENGINE_HASH_SHORT=${FILE_HASH:0:7}
+    # ENGINE_HASH_SHORT=${FILE_HASH:0:7}
+    ENGINE_HASH_SHORT="14d8877"
 
     #AIVAX VERSION
-    AIVAX_TITLE_VERSION=${AIVAX_TAG//_/ }
+    # AIVAX_TITLE_VERSION=${AIVAX_TAG//_/ }
+    AIVAX_TITLE_VERSION="SNIPER AIVAX V1.0.0.1"
 
     release_date=$(date '+%Y-%m-%d %H:%M:%S')
 
@@ -423,19 +430,24 @@ function release_package()
 
     # git build 버전
     # git commit_count
-    AIVAX_TAG=$(git -C ${git_root}/aivax describe --tags --abbrev=0 2>/dev/null)
-    AIVAX_HASH=$(git -C ${git_root}/aivax rev-parse --short HEAD 2>/dev/null)
+    # AIVAX_TAG=$(git -C ${git_root}/aivax describe --tags --abbrev=0 2>/dev/null)
+    AIVAX_TAG=""
+
+    # AIVAX_HASH=$(git -C ${git_root}/aivax rev-parse --short HEAD 2>/dev/null)
+    AIVAX_HASH="820c924c"
 
     # AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count HEAD 2>/dev/null)
-    AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count ${AIVAX_TAG}..HEAD)
+    # AIVAX_COMMIT_COUNT=$(git -C ${git_root}/aivax rev-list --count ${AIVAX_TAG}..HEAD)
+    AIVAX_COMMIT_COUNT="404"
 
     # Day count (기준일: 2026-01-01)
     # AIVAX_DAY_COUNT=$(( ($(date +%s) - $(date -d "2026-01-01" +%s)) / 86400 ))
     # AIVAX_DAY_COUNT=$(date +%-d)
-    AIVAX_DAY_COUNT=$(( ($(date +%s) - $(date -d "2026-11-1" +%s)) / 86400 + 1 ))
+    # AIVAX_DAY_COUNT=$(( ($(date +%s) - $(date -d "2026-11-1" +%s)) / 86400 + 1 ))
+    AIVAX_DAY_COUNT="0"
 
     # Final count
-    AIVAX_COMMIT_COUNT=$((AIVAX_COMMIT_COUNT + AIVAX_DAY_COUNT))
+    # AIVAX_COMMIT_COUNT=$((AIVAX_COMMIT_COUNT + AIVAX_DAY_COUNT))
 
     # aivax_package_file=aivax-install.${aivax_ver}.$package_date.${hash}
     aivax_package_file=aivax-install.${aivax_ver}.${package_date}-${AIVAX_COMMIT_COUNT}_${AIVAX_HASH}
